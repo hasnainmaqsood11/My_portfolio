@@ -1,0 +1,50 @@
+/* Tailwind is loaded only for the Bklit chart components in components/charts.
+   Preflight is left out on purpose so it can't reset the rest of the site. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source "../components/charts";
+
+@theme inline {
+  --color-border: var(--border);
+  --color-foreground: var(--foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-chart-label: var(--chart-label);
+  --color-chart-grid: var(--chart-grid);
+  --color-chart-background: var(--chart-background);
+  --color-chart-foreground: var(--chart-foreground);
+  --color-chart-foreground-muted: var(--chart-foreground-muted);
+  --color-chart-tooltip-background: var(--chart-tooltip-background);
+  --color-chart-tooltip-foreground: var(--chart-tooltip-foreground);
+  --color-chart-tooltip-muted: var(--chart-tooltip-muted);
+}
+
+:root {
+  --background: #04060f;
+  --foreground: #eef2ff;
+  --muted: #10182e;
+  --muted-foreground: #9da9ca;
+  --border: rgb(150 172 255 / 0.14);
+  --popover: #0d1428;
+  --popover-foreground: #eef2ff;
+  --chart-1: #4f86ff;
+  --chart-2: #8f6bff;
+  --chart-3: #67b7ff;
+  --chart-4: #b79bff;
+  --chart-5: #eef2ff;
+  --chart-background: #04060f;
+  --chart-foreground: #eef2ff;
+  --chart-foreground-muted: #9da9ca;
+  --chart-line-primary: var(--chart-1);
+  --chart-line-secondary: var(--chart-2);
+  --chart-crosshair: rgb(150 172 255 / 0.4);
+  --chart-grid: rgb(150 172 255 / 0.12);
+  --chart-label: #b6c1e0;
+  --chart-tooltip-background: #0d1428;
+  --chart-tooltip-foreground: #eef2ff;
+  --chart-tooltip-muted: #9da9ca;
+  --chart-indicator-color: #eef2ff;
+  --chart-indicator-secondary-color: #10182e;
+}

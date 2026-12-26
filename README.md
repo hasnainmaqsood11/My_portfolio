@@ -1,57 +1,39 @@
-# Hasnain Maqsood — Portfolio
+# Hasnain Maqsood | Portfolio
 
-Next.js portfolio with an interactive cartoon avatar that follows the cursor.
+Next.js portfolio, exported as a static site. Animations use Anime.js, charts use Bklit UI.
 
-## Chalane ka tareeqa (local)
+## Local chalana
 
 ```bash
 npm install
-npm run dev
+npm run dev      # http://localhost:3000
+npm run build    # out/ folder banta hai
+npm start        # out/ ko local server par dekhne ke liye
 ```
-Phir browser mein http://localhost:3000 kholein.
 
-## Apni details badalna
+## Content badalna
 
-Sab content ek hi file mein hai: **`data/site.js`**
-Naam, roles, about, stats, skills, experience, projects, socials, email aur phone wahin edit karein.
+| Kya badalna hai | File |
+|---|---|
+| Naam, email, roles, about, skills, education, languages | `data/site.js` |
+| Projects (add, edit, order, categories) | `data/projects.js` |
+| Assistant ke jawab | `data/assistant.js` |
+| Rang, spacing, poora design | `app/globals.css` |
+| Chart ke rang | `app/charts.css` |
 
-## Live karna
+**Naya project:** `data/projects.js` mein ek block copy karein, aur screenshots `public/images/projects/`
+mein `name.webp` (1280px) aur `name-640.webp` (640px) ke naam se rakhein. Live total, skill counts aur chart khud update hote hain.
 
-### Vercel
-1. Ye folder GitHub par push karein.
-2. vercel.com → **Add New → Project** → repo select karein → **Deploy**.
-   (Framework khud "Next.js" detect ho jayega, kuch set karne ki zaroorat nahi.)
+**CV:** PDF ko `public/` mein rakhein aur `data/site.js` mein `cv: "/file-name.pdf"` likhein. Download CV button khud aa jayega.
 
-### Netlify
-1. GitHub par push karein.
-2. app.netlify.com → **Add new site → Import an existing project** → repo select karein.
-   `netlify.toml` already hai: build command `npm run build`, publish folder `out`.
+## Animations
 
-**Bina GitHub ke (Netlify Drop):** `npm install && npm run build` chalayein, phir banne wala
-`out` folder app.netlify.com/drop par drag kar dein.
+`components/Motion.jsx` poori site ka motion system hai. Kisi element par `data-reveal`, `data-split`, `data-count`,
+`data-tilt`, `data-glow` ya `data-magnetic` lagane se woh animate hota hai. `prefers-reduced-motion` par sab band ho jata hai.
 
-## Folder structure
+## Deploy
 
-```
-app/
-  layout.js        fonts, page title
-  page.js          saare sections yahan jurte hain
-  globals.css      poori styling
-components/
-  Avatar.jsx       cartoon avatar + cursor tracking, blink, click → smile
-  Hero.jsx         bara naam + avatar + typing text
-  Nav.jsx          floating navbar + hover sound
-  CustomCursor.jsx dot + ring cursor
-  Reveal.jsx       scroll par sections ka aana
-  Typed.jsx        typing animation
-  About.jsx        about + counting stats
-  Marquee.jsx      chalti hui skills patti
-  Skills.jsx       animated skill bars
-  Experience.jsx   timeline
-  Projects.jsx     3D tilt project cards
-  Socials.jsx      social links
-  Contact.jsx      contact info + form (email app khol deta hai)
-  Footer.jsx
-data/
-  site.js          ← SAARI DETAILS YAHAN
-```
+- **Vercel:** framework Next.js khud detect hota hai, koi setting nahi chahiye.
+- **Netlify:** `netlify.toml` already hai (build `npm run build`, publish `out`).
+
+`components/charts` Bklit UI se hai (MIT, licence us folder mein hai). Technology icons Devicon se hain.

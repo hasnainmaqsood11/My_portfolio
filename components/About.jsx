@@ -1,44 +1,50 @@
-"use client";
-import { useEffect, useState } from "react";
-import Reveal from "./Reveal";
-import { site } from "@/data/site";
+import Icon from "./Icon";
+import Photo from "./Photo";
+import { about, interests, languages, site } from "@/data/site";
 
-function Counter({ to, suffix, start }) {
-  const [n, setN] = useState(0);
-  useEffect(() => {
-    if (!start) return;
-    let raf; const t0 = performance.now();
-    const step = (t) => {
-      const p = Math.min(1, (t - t0) / 1400);
-      setN(Math.round(to * (1 - Math.pow(1 - p, 3))));
-      if (p < 1) raf = requestAnimationFrame(step);
-    };
-    raf = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(raf);
-  }, [to, start]);
-  return <b>{n}{suffix}</b>;
-}
+const facts = [
+  { icon: "cap", label: "Education", value: site.degree, more: site.university },
+  { icon: "pin", label: "Location", value: site.location },
+  { icon: "calendar", label: "Current Semester", value: `${site.semester} Semester` },
+  { icon: "award", label: "CGPA", value: `${site.cgpa}/4.00` },
+];
 
 export default function About() {
   return (
-    <Reveal className="band" id="about">
-      {(inView) => (
-        <div className="about">
-          <div>
-            <h2>About me</h2>
-            {site.about.map((t, i) => <p key={i}>{t}</p>)}
-            <span className="where">📍 {site.location}</span>
-          </div>
-          <div className="stats">
-            {site.stats.map((s) => (
-              <div className="stat" key={s.label}>
-                <Counter to={s.n} suffix={s.s} start={inView} />
-                <span>{s.label}</span>
-              </div>
+    <section className="section" id="about">
+      <div className="wrap about">
+        <figure className="about-photo" data-reveal>
+          <Photo base="/images/hasnain-garden" small={560} large={900} width={900} height={903}
+            sizes="(max-width: 900px) 92vw, 460px"
+            alt="Hasnain Maqsood sitting in a garden chair in front of green climbing plants" />
+        </figure>
+        <div className="about-copy">
+          <h2 data-split>I learn by building things people use</h2>
+          {about.map((p) => <p key={p.slice(0, 24)} data-reveal>{p}</p>)}
+          <ul className="facts">
+            {facts.map((f, i) => (
+              <li className="card fact" key={f.label} data-reveal={i % 2} data-glow>
+                <Icon name={f.icon} size={22} />
+                <div><h3>{f.label}</h3><p>{f.value}{f.more && <span>{f.more}</span>}</p></div>
+              </li>
             ))}
-          </div>
+            <li className="card fact fact-wide" data-reveal data-glow>
+              <Icon name="network" size={22} />
+              <div><h3>Technical Interests</h3><ul className="tags">{interests.map((t) => <li key={t}>{t}</li>)}</ul></div>
+            </li>
+          </ul>
         </div>
-      )}
-    </Reveal>
+      </div>
+      <div className="wrap languages" aria-labelledby="languages-title" role="group">
+        <h3 id="languages-title" data-reveal>Languages I speak</h3>
+        <ul>
+          {languages.map((l, i) => (
+            <li className="card lang" key={l.name} data-reveal={i} data-glow>
+              <span lang={l.lang} aria-hidden="true">{l.native}</span>{l.name}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
   );
 }
