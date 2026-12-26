@@ -449,7 +449,7 @@ main::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-e
 .footer-links { display: flex; margin-inline: -12px; }
 .footer-end { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 44px; color: var(--mute); }
 .footer-end .btn { margin-left: 12px; color: var(--soft); }
-@media (max-width: 760px) { .footer { padding-bottom: 96px; } }
+@media (max-width: 1000px) { .footer { padding-bottom: 96px; } }
 
 /* --------------------------------------------- Corner: assistant and to-top */
 .corner { position: fixed; right: 20px; bottom: 20px; z-index: 40; display: flex; align-items: center; gap: 10px; }
