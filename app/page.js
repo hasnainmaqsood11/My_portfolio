@@ -4,6 +4,7 @@ import Nav from "@/components/Nav";
 import Hero from "@/components/Hero";
 import Stats from "@/components/Stats";
 import About from "@/components/About";
+import TechBand from "@/components/TechBand";
 import Skills from "@/components/Skills";
 import Projects from "@/components/Projects";
 import Education from "@/components/Education";
@@ -20,6 +21,7 @@ export default function Home() {
         <Hero />
         <Stats />
         <About />
+        <TechBand />
         <Skills />
         <Projects />
         <Education />

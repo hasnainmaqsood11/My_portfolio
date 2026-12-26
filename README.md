@@ -29,7 +29,10 @@ mein `name.webp` (1280px) aur `name-640.webp` (640px) ke naam se rakhein. Live t
 ## Animations
 
 `components/Motion.jsx` poori site ka motion system hai. Kisi element par `data-reveal`, `data-split`, `data-count`,
-`data-tilt`, `data-glow` ya `data-magnetic` lagane se woh animate hota hai. `prefers-reduced-motion` par sab band ho jata hai.
+`data-tilt`, `data-glow`, `data-light` ya `data-magnetic` lagane se woh animate hota hai. `prefers-reduced-motion` par sab band ho jata hai.
+
+- **Projects deck:** `components/Projects.jsx`. Har project ka rang `data/projects.js` ke `accent` se aata hai.
+- **Hero ki roshni:** `components/HeroLight.jsx` (WebGL, sirf desktop, koi library nahi).
 
 ## Deploy
 

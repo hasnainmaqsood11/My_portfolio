@@ -5,6 +5,7 @@
 //
 //  selected : true  -> large card in "Selected Projects"
 //             false -> row in the archive under it
+//  accent   : the colour of the project, used for the light in its panel
 //  live     : full URL, or "" when there is no public site
 //  repo     : full URL, or "" when the repository is private
 //  Skill counts, the chart and the live total are worked out from here.
@@ -23,6 +24,7 @@ export const categories = [
 export const projects = [
   {
     id: "kaamai",
+    accent: "#ff9a3d",
     name: "KaamAI",
     selected: true,
     featured: true,
@@ -48,6 +50,7 @@ export const projects = [
   },
   {
     id: "slotify",
+    accent: "#7468ff",
     name: "Slotify",
     selected: true,
     category: ["web"],
@@ -71,12 +74,16 @@ export const projects = [
   },
   {
     id: "maktab",
+    accent: "#4a7bff",
     name: "Maktab",
     selected: true,
     category: ["web"],
     summary:
       "A school management platform covering admissions, fees, attendance and result cards, with separate logins for the office, teachers and students.",
-    images: [{ file: "maktab", alt: "Maktab home page with the school office portal preview" }],
+    images: [
+      { file: "maktab", alt: "Maktab home page with the school office portal preview" },
+      { file: "maktab-test", alt: "Maktab sample admission test for Class 9" },
+    ],
     live: "https://maktab.hasnainmaqsood.online",
     repo: "",
     stack: ["Python", "FastAPI", "PostgreSQL", "JavaScript"],
@@ -90,6 +97,7 @@ export const projects = [
   },
   {
     id: "toolbox",
+    accent: "#36b6ff",
     name: "Toolbox",
     selected: true,
     category: ["tools", "web"],
@@ -112,6 +120,7 @@ export const projects = [
   },
   {
     id: "flappy",
+    accent: "#ffc947",
     name: "Flappy Sky",
     selected: true,
     category: ["games"],
@@ -134,12 +143,16 @@ export const projects = [
   },
   {
     id: "piano",
+    accent: "#b26bff",
     name: "Piano Tiles",
     selected: true,
     category: ["games"],
     summary:
       "A neon rhythm game for the web and Android, built from one codebase with responsive controls and smooth animation.",
-    images: [{ file: "piano", alt: "Piano Tiles start screen with glowing piano keys" }],
+    images: [
+      { file: "piano", alt: "Piano Tiles start screen with glowing piano keys" },
+      { file: "piano-intro", alt: "Piano Tiles opening animation over a keyboard" },
+    ],
     live: "https://piano-tiles-theta.vercel.app",
     repo: GH + "piano_tiles",
     stack: ["React", "TypeScript", "HTML5 Canvas", "Web Audio", "Capacitor"],
@@ -308,6 +321,9 @@ export const projects = [
 export const selectedProjects = projects.filter((p) => p.selected);
 export const archivedProjects = projects.filter((p) => !p.selected);
 export const liveProjects = projects.filter((p) => p.live);
+
+/** Every technology used, most used first. */
+export const allSkills = () => topSkills(Infinity).map((s) => s.skill);
 
 export const countSkill = (skill) => projects.filter((p) => p.stack.includes(skill)).length;
 

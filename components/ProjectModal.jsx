@@ -1,5 +1,5 @@
 "use client";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useLayoutEffect, useRef, useState } from "react";
 import { animate } from "animejs";
 import Icon from "./Icon";
 import Photo, { shot } from "./Photo";
@@ -10,7 +10,7 @@ export default function ProjectModal({ project: p, onClosed }) {
   const closing = useRef(false);
   const [slide, setSlide] = useState(0);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!p) return;
     const el = dialog.current;
     setSlide(0);
@@ -18,7 +18,7 @@ export default function ProjectModal({ project: p, onClosed }) {
     if (!el.open) el.showModal();
     el.scrollTop = 0;
     document.documentElement.classList.add("locked");
-    if (!reducedMotion()) animate(el, { opacity: [0, 1], y: [48, 0], scale: [0.95, 1], duration: 480, ease: "out(4)" });
+    if (!reducedMotion() && !("vt" in document.documentElement.dataset)) animate(el, { opacity: [0, 1], y: [48, 0], scale: [0.95, 1], duration: 480, ease: "out(4)" });
     return () => document.documentElement.classList.remove("locked");
   }, [p]);
 

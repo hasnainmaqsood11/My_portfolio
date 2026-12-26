@@ -9,6 +9,7 @@ import { EASE, SOFT, finePointer, reducedMotion } from "@/lib/motion";
  *   data-split             words slide up from a clip, in view
  *   data-count="15"        number counts up, in view (data-decimals, data-suffix)
  *   data-draw              svg line draws itself, in view
+ *   data-light             words light up one by one with the scroll
  *   data-tilt              small 3D tilt under the pointer
  *   data-glow              border light that follows the pointer
  *   data-magnetic          button leans toward the pointer
@@ -29,7 +30,7 @@ export default function Motion() {
 
     // Set up in small steps, so slow phones stay responsive while the page starts.
     const scope = createScope();
-    const steps = [hero, () => reveals(off), timeline, () => finePointer() && pointer(on)];
+    const steps = [hero, () => reveals(off), scrolled, () => finePointer() && pointer(on)];
     let timer;
     const next = () => {
       const step = steps.shift();
@@ -58,8 +59,9 @@ function hero() {
   const tl = createTimeline({ defaults: { ease: EASE } });
   // On phones CSS brings the text in (see globals.css), which keeps the first paint fast.
   if (!matchMedia("(max-width: 900px)").matches) {
-    const { words } = splitText(h1, { words: { wrap: "clip" } });
-    tl.add(words, { y: ["105%", "0%"], duration: 1000, delay: stagger(90) }, 80)
+    // Letters turn up into place, then the plain heading comes back for selecting and translating.
+    const text = splitText(h1, { words: true, chars: { wrap: "clip" } });
+    tl.add(text.chars, { y: ["110%", "0%"], rotateX: [-70, 0], duration: 900, delay: stagger(26), onComplete: () => text.revert() }, 80)
       .add(items, { opacity: [0, 1], y: [22, 0], duration: 800, delay: stagger(80) }, 420);
   }
   show([h1, ...items]);
@@ -110,10 +112,26 @@ function reveals(off) {
   off.push(() => io.disconnect());
 }
 
-function timeline() {
-  const line = document.querySelector(".tl-fill");
-  if (!line) return;
-  animate(line, {
+/** Everything whose progress is the scroll position itself. */
+function scrolled() {
+  const light = document.querySelector("[data-light]");
+  if (light) {
+    const { words } = splitText(light, { words: true });
+    animate(words, {
+      opacity: [0.22, 1], duration: 400, delay: stagger(110), ease: "linear",
+      autoplay: onScroll({ target: light, enter: "bottom-=12% top", leave: "center bottom", sync: 0.5 }),
+    });
+  }
+  const pass = { target: ".band", enter: "bottom top", leave: "top bottom", sync: 0.5 };
+  if (document.querySelector(".band")) {
+    animate(".band-a", { x: ["0%", "-32%"], ease: "linear", autoplay: onScroll(pass) });
+    animate(".band-b", { x: ["-32%", "0%"], ease: "linear", autoplay: onScroll(pass) });
+  }
+  animate(".wordmark span", {
+    y: ["72%", "0%"], duration: 500, delay: stagger(45), ease: "out(2)",
+    autoplay: onScroll({ target: ".wordmark", enter: "bottom top", leave: "bottom bottom", sync: 0.5 }),
+  });
+  animate(".tl-fill", {
     scaleY: [0, 1], ease: "linear",
     autoplay: onScroll({ target: ".tl", enter: "bottom-=25% top", leave: "center bottom", sync: 0.3 }),
   });
@@ -121,6 +139,8 @@ function timeline() {
 
 function pointer(on) {
   const glow = createAnimatable(".cursor-glow", { x: 700, y: 700, ease: "out(3)" });
+  const stage = document.querySelector(".portrait-area");
+  const depth = createAnimatable(stage, { rotateX: 900, rotateY: 900, ease: "out(3)" });
   let lit = false;
   let tilted = null;
   let pulled = null;
@@ -139,6 +159,11 @@ function pointer(on) {
     glow.x(e.clientX);
     glow.y(e.clientY);
     if (!lit) { lit = true; document.querySelector(".cursor-glow")?.classList.add("on"); }
+
+    if (scrollY < innerHeight) {
+      depth.rotateY((e.clientX / innerWidth - 0.5) * 13);
+      depth.rotateX((0.5 - e.clientY / innerHeight) * 9);
+    }
 
     const t = e.target instanceof Element ? e.target : null;
     const g = t?.closest("[data-glow]");

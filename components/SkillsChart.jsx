@@ -16,7 +16,13 @@ export default function SkillsChart({ data }) {
       barGap={0.42}
       accessibility={{ label: "Projects by technology", names: { count: "Projects" } }}
     >
-      <Bar dataKey="count" fill="var(--chart-1)" lineCap="round" showValue />
+      <defs>
+        <linearGradient id="bar-fill" x1="0" x2="1" y1="0" y2="0">
+          <stop offset="0" stopColor="#2f6bff" />
+          <stop offset="1" stopColor="#8b62ff" />
+        </linearGradient>
+      </defs>
+      <Bar dataKey="count" fill="url(#bar-fill)" lineCap="round" showValue />
       <BarYAxis />
       <ChartTooltip rows={(point) => [{ color: "var(--chart-1)", label: "Projects", value: point.count }]} />
     </BarChart>

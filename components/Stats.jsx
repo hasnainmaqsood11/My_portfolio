@@ -1,7 +1,8 @@
 import Icon from "./Icon";
+import LiveThumbs from "./LiveThumbs";
 import { CgpaRing } from "./charts-lazy";
 import { liveProjects } from "@/data/projects";
-import { site } from "@/data/site";
+import { education, site } from "@/data/site";
 
 export default function Stats() {
   return (
@@ -21,10 +22,13 @@ export default function Stats() {
           <p className="stat-n" data-count={site.projectsShipped} data-suffix="+">{site.projectsShipped}+</p>
           <h3>Projects Shipped</h3>
         </article>
-        <article className="card stat" data-reveal="2" data-glow data-tilt="5">
-          <Icon name="live" size={24} />
-          <p className="stat-n" data-count={liveProjects.length}>{liveProjects.length}</p>
-          <h3>Live Projects</h3>
+        <article className="card stat stat-live" data-reveal="2" data-glow>
+          <div>
+            <Icon name="live" size={24} />
+            <p className="stat-n" data-count={liveProjects.length}>{liveProjects.length}</p>
+            <h3>Live Projects</h3>
+          </div>
+          <LiveThumbs />
         </article>
         <article className="card stat" data-reveal="0" data-glow data-tilt="5">
           <Icon name="calendar" size={24} />
@@ -32,9 +36,12 @@ export default function Stats() {
           <h3>Current Semester</h3>
         </article>
         <article className="card stat stat-degree" data-reveal="1" data-glow data-tilt="3">
-          <Icon name="code" size={24} />
-          <p className="stat-n">BS</p>
-          <h3>Software Engineering</h3>
+          <div>
+            <Icon name="code" size={24} />
+            <p className="stat-n">BS</p>
+            <h3>Software Engineering</h3>
+          </div>
+          <p className="stat-side"><b>{site.university}</b>{education[0].when}</p>
         </article>
       </div>
     </section>

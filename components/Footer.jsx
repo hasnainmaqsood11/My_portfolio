@@ -6,6 +6,7 @@ import { nav, site } from "@/data/site";
 export default function Footer() {
   return (
     <footer className="footer">
+      <p className="wordmark" aria-hidden="true">{[...site.name].map((c, i) => <span key={i}>{c === " " ? "\u00a0" : c}</span>)}</p>
       <div className="wrap footer-top">
         <div className="footer-brand">
           <Monogram size={64} />

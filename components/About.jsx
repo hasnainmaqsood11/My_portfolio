@@ -12,6 +12,10 @@ const facts = [
 export default function About() {
   return (
     <section className="section" id="about">
+      <div className="wrap about-lead">
+        <h2 data-split>I learn by building things people use</h2>
+        <p className="statement" data-light>{about[0]}</p>
+      </div>
       <div className="wrap about">
         <figure className="about-photo" data-reveal>
           <Photo base="/images/hasnain-garden" small={560} large={900} width={900} height={903}
@@ -19,8 +23,7 @@ export default function About() {
             alt="Hasnain Maqsood sitting in a garden chair in front of green climbing plants" />
         </figure>
         <div className="about-copy">
-          <h2 data-split>I learn by building things people use</h2>
-          {about.map((p) => <p key={p.slice(0, 24)} data-reveal>{p}</p>)}
+          {about.slice(1).map((p) => <p key={p.slice(0, 24)} data-reveal>{p}</p>)}
           <ul className="facts">
             {facts.map((f, i) => (
               <li className="card fact" key={f.label} data-reveal={i % 2} data-glow>

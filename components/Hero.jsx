@@ -1,3 +1,4 @@
+import HeroLight from "./HeroLight";
 import Icon from "./Icon";
 import { MONOGRAM } from "./Monogram";
 import Particles from "./Particles";
@@ -17,6 +18,7 @@ export default function Hero() {
     <section className="hero" id="home">
       <div className="hero-bg" aria-hidden="true">
         <i className="aura aura-a" /><i className="aura aura-b" />
+        <HeroLight />
         <i className="grid-lines" />
         <i className="shape orb" /><i className="shape square" /><i className="shape plus" />
       </div>
@@ -32,9 +34,9 @@ export default function Hero() {
           <p className="hero-intro" data-hero>{site.intro}</p>
           <div className="actions" data-hero>
             <a className="btn btn-primary btn-lg" href="#projects" data-magnetic>Explore Projects</a>
-            <a className="btn btn-lg" href="#contact" data-magnetic>Contact Me</a>
+            <a className="btn btn-lg" href="#contact">Contact Me</a>
             {site.cv && <a className="btn btn-lg" href={site.cv} download data-magnetic><Icon name="download" size={18} />Download CV</a>}
-            <a className="btn btn-ghost btn-lg" href={site.github} target="_blank" rel="noopener noreferrer" data-magnetic><Icon name="github" size={18} />GitHub Profile</a>
+            <a className="btn btn-ghost btn-lg" href={site.github} target="_blank" rel="noopener noreferrer"><Icon name="github" size={18} />GitHub Profile</a>
           </div>
         </div>
 
