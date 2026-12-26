@@ -56,7 +56,7 @@ export default function Assistant() {
       </button>
       {open && (
         <section className="assistant" id="assistant" ref={panel} aria-label="Ask about Hasnain's work">
-          <header><span className="brand-mark"><Monogram size={22} /></span><p><b>Portfolio assistant</b><span>Prepared answers about Hasnain</span></p></header>
+          <header><Monogram size={34} /><p><b>Portfolio assistant</b><span>Prepared answers about Hasnain</span></p></header>
           <div className="chat-log" ref={list} aria-live="polite">
             {log.map((m, i) => (
               <div className={`msg ${m.from}`} key={i}>

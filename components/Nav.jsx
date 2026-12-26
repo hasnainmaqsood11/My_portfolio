@@ -1,10 +1,10 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { animate, stagger, svg } from "animejs";
+import { animate, stagger } from "animejs";
 import Icon from "./Icon";
 import Monogram from "./Monogram";
 import { nav, site } from "@/data/site";
-import { reducedMotion } from "@/lib/motion";
+import { foldMark, reducedMotion } from "@/lib/motion";
 
 export default function Nav() {
   const [active, setActive] = useState("home");
@@ -70,18 +70,18 @@ export default function Nav() {
     return () => { removeEventListener("keydown", key); wide.removeEventListener("change", close); };
   }, [open]);
 
-  const redraw = (e) => {
-    if (reducedMotion()) return;
-    const path = e.currentTarget.querySelector("path");
-    if (path) animate(svg.createDrawable(path), { draw: ["0 0", "0 1"], duration: 900, ease: "inOut(3)" });
+  const fold = useRef(null);
+  const refold = (e) => {
+    if (reducedMotion() || e.pointerType !== "mouse" || (fold.current && !fold.current.completed)) return;
+    fold.current = foldMark(e.currentTarget.querySelector(".mono"));
   };
 
   return (
     <header className={`nav${scrolled ? " scrolled" : ""}${open ? " open" : ""}`}>
       <div className="progress" aria-hidden="true"><i ref={bar} /></div>
       <div className="nav-bar">
-        <a className="brand" href="#home" onPointerEnter={redraw} onClick={() => setOpen(false)}>
-          <span className="brand-mark"><Monogram size={24} /></span>
+        <a className="brand" href="#home" onPointerEnter={refold} onClick={() => setOpen(false)}>
+          <Monogram size={36} />
           <span className="brand-name">{site.name}</span>
         </a>
 

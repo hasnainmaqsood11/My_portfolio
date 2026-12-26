@@ -106,7 +106,8 @@ main::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-e
 .nav-bar { background: rgb(10 16 34 / 0.34); border-color: rgb(150 172 255 / 0.08); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
 .scrolled .nav-bar, .open .nav-bar { max-width: 1100px; background: rgb(8 13 28 / 0.94); border-color: var(--line); box-shadow: 0 18px 50px -20px rgb(0 0 0 / 0.9), inset 0 1px 0 rgb(255 255 255 / 0.05); }
 .brand { display: flex; align-items: center; gap: 12px; font-weight: 600; letter-spacing: -0.02em; white-space: nowrap; border-radius: 14px; }
-.brand-mark { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 13px; background: var(--grad); color: #fff; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.3); }
+.mono { flex: none; overflow: visible; }
+.mono path { transform-box: fill-box; transform-origin: 0 50%; }
 .nav-links { position: relative; display: flex; }
 .nav-links a { position: relative; padding: 10px 15px; color: var(--mute); font-size: 0.975rem; border-radius: 11px; transition: color 0.2s; }
 .nav-links a:hover, .nav-links a[aria-current] { color: var(--ink); }
@@ -483,7 +484,6 @@ main::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-e
 .toast svg { flex: none; color: var(--ok); }
 @keyframes toast { from { opacity: 0; transform: translateY(20px) scale(0.96); } }
 .lost { min-height: 100svh; display: grid; place-content: center; justify-items: start; gap: 18px; padding: 32px; background: radial-gradient(60% 60% at 70% 20%, rgb(50 80 230 / 0.26), transparent); }
-.lost .mono { color: var(--sky); }
 .lost h1 { font-size: clamp(2.4rem, 7vw, 4.6rem); letter-spacing: -0.045em; }
 .lost p { color: var(--soft); font-size: 1.125rem; margin-bottom: 12px; }
 

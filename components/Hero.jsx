@@ -1,6 +1,6 @@
 import HeroLight from "./HeroLight";
 import Icon from "./Icon";
-import { MONOGRAM } from "./Monogram";
+import { FACETS } from "./Monogram";
 import Particles from "./Particles";
 import Photo from "./Photo";
 import RoleTyper from "./RoleTyper";
@@ -41,13 +41,13 @@ export default function Hero() {
         </div>
 
         <div className="portrait-area">
-          <svg className="hero-mark" viewBox="0 0 42 40" fill="none" aria-hidden="true">
+          <svg className="hero-mark" viewBox="0 0 72 64" fill="none" aria-hidden="true">
             <defs>
-              <linearGradient id="mark" x1="0" y1="0" x2="1" y2="1">
+              <linearGradient id="mark" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="72" y2="64">
                 <stop offset="0" stopColor="#3f7bff" /><stop offset="1" stopColor="#8f5bff" />
               </linearGradient>
             </defs>
-            <path d={MONOGRAM} stroke="url(#mark)" strokeWidth=".16" strokeLinecap="round" strokeLinejoin="round" />
+            {FACETS.map(([n, d]) => <path key={n} d={d} stroke="url(#mark)" strokeWidth=".24" strokeLinejoin="round" />)}
           </svg>
           <div className="portrait">
             <div className="portrait-glow" aria-hidden="true" />

@@ -33,6 +33,7 @@ mein `name.webp` (1280px) aur `name-640.webp` (640px) ke naam se rakhein. Live t
 
 - **Projects deck:** `components/Projects.jsx`. Har project ka rang `data/projects.js` ke `accent` se aata hai.
 - **Hero ki roshni:** `components/HeroLight.jsx` (WebGL, sirf desktop, koi library nahi).
+- **Logo:** `components/Monogram.jsx` (header, footer, chat, 404). Tab icon `app/icon.svg`, phone icon `app/apple-icon.png`, share image `public/og.jpg`.
 
 ## Deploy
 

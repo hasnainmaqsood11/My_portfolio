@@ -9,7 +9,7 @@ export default function Footer() {
       <p className="wordmark" aria-hidden="true">{[...site.name].map((c, i) => <span key={i}>{c === " " ? "\u00a0" : c}</span>)}</p>
       <div className="wrap footer-top">
         <div className="footer-brand">
-          <Monogram size={64} />
+          <Monogram size={60} />
           <p><b>{site.name}</b><span>Software Engineering Student</span></p>
         </div>
         <nav aria-label="Footer">

@@ -1,14 +1,14 @@
 "use client";
 import { useEffect } from "react";
 import { animate, createAnimatable, createScope, createTimeline, onScroll, splitText, stagger, svg } from "animejs";
-import { EASE, SOFT, finePointer, reducedMotion } from "@/lib/motion";
+import { EASE, SOFT, finePointer, foldMark, reducedMotion } from "@/lib/motion";
 
 /**
  * One motion system for the whole page (Anime.js). Components only add data attributes:
  *   data-reveal            fade and rise once, in view (siblings stagger)
  *   data-split             words slide up from a clip, in view
  *   data-count="15"        number counts up, in view (data-decimals, data-suffix)
- *   data-draw              svg line draws itself, in view
+ *   data-fold              the logo ribbon unfolds, in view
  *   data-light             words light up one by one with the scroll
  *   data-tilt              small 3D tilt under the pointer
  *   data-glow              border light that follows the pointer
@@ -66,7 +66,7 @@ function hero() {
   }
   show([h1, ...items]);
   tl.add(".portrait", { opacity: [0, 1], scale: [0.94, 1], rotate: [2, 0], duration: 1200 }, 120)
-    .add(svg.createDrawable(".hero-mark path"), { draw: ["0 0", "0 1"], duration: 2600, ease: "inOut(3)" }, 200)
+    .add(svg.createDrawable(".hero-mark path"), { draw: ["0 0", "0 1"], duration: 2200, delay: stagger(120), ease: "inOut(3)" }, 200)
     .add(".float-card, .float-tech", { opacity: [0, 1], scale: [0.7, 1], duration: 800, ease: "out(3)", delay: stagger(90) }, 760);
 
   animate(".hero-mark", {
@@ -89,8 +89,8 @@ function reveals(off) {
         v: end, duration: 1500, ease: SOFT,
         onUpdate: () => { el.textContent = n.v.toFixed(d) + (el.dataset.suffix || ""); },
       });
-    } else if (el.matches("[data-draw]")) {
-      animate(svg.createDrawable(el), { draw: ["0 0", "0 1"], duration: 1400, ease: "inOut(3)" });
+    } else if (el.matches("[data-fold]")) {
+      foldMark(el);
     } else {
       show([el]);
       animate(el, {
@@ -108,7 +108,7 @@ function reveals(off) {
     }),
     { threshold: 0.12, rootMargin: "0px 0px -6% 0px" },
   );
-  document.querySelectorAll("[data-reveal],[data-split],[data-count],[data-draw]").forEach((el) => io.observe(el));
+  document.querySelectorAll("[data-reveal],[data-split],[data-count],[data-fold]").forEach((el) => io.observe(el));
   off.push(() => io.disconnect());
 }
 
