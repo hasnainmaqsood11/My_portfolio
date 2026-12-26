@@ -4,6 +4,7 @@ const nextConfig = {
   // Vercel, Netlify, GitHub Pages or any static host.
   output: "export",
   images: { unoptimized: true },
+  agentRules: false,
 };
 
 export default nextConfig;
