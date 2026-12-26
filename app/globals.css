@@ -201,6 +201,21 @@ main::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-e
   .shape { display: none; }
 }
 
+/* Short laptop screens: keep the buttons and the whole portrait in the first view. */
+@media (min-width: 901px) and (max-height: 760px) {
+  .hero { padding-block: 100px 36px; }
+  .hero h1 { margin-top: 16px; font-size: clamp(2.8rem, min(6.6vw, 12.6vh), 5.4rem); }
+  .hero h1 .h1-hi { margin-bottom: 0.2em; }
+  .roles { margin-top: 14px; font-size: clamp(1.15rem, 3.4vh, 1.5rem); }
+  .hero-intro { margin-top: 8px; font-size: 1.0625rem; line-height: 1.55; }
+  .hero .actions { margin-top: 22px; }
+  .hero .btn-lg { min-height: 48px; padding-inline: 22px; }
+  .portrait-area { width: min(100%, 58vh); margin-right: 44px; }
+  .fc-1 { left: clamp(-84px, 200px - 24vw, -40px); bottom: 34px; }
+  .fc-2 { right: -44px; bottom: 96px; } /* clear of the assistant button */
+  .scroll-cue { display: none; }
+}
+
 /* ------------------------------------------------------------------- Stats */
 .stats { padding-top: 24px; }
 .stats-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; perspective: 1400px; }
